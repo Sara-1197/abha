@@ -1,0 +1,586 @@
+<!-- ==========================================
+     Leaf & Bloom - Footer Template
+     File: footer.html
+=========================================== -->
+
+<style>
+    /* جميع تنسيقات الفوتر تبدأ بـ lb-footer
+       لتجنب تعارضها مع بقية الصفحة */
+
+    .lb-footer {
+        --footer-green-dark: #294d3c;
+        --footer-green: #6f9f7f;
+        --footer-green-light: #dfeee2;
+        --footer-beige: #f5efe5;
+        --footer-white: #ffffff;
+        --footer-text: rgba(255, 255, 255, 0.78);
+
+        position: relative;
+        overflow: hidden;
+        padding-top: 75px;
+        background-color: var(--footer-green-dark);
+        color: var(--footer-white);
+    }
+
+    .lb-footer *,
+    .lb-footer *::before,
+    .lb-footer *::after {
+        box-sizing: border-box;
+    }
+
+    .lb-footer::before {
+        content: "🌿";
+        position: absolute;
+        top: -100px;
+        right: -60px;
+        font-size: 300px;
+        opacity: 0.045;
+        transform: rotate(-25deg);
+        pointer-events: none;
+    }
+
+    .lb-footer__container {
+        position: relative;
+        z-index: 1;
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
+    }
+
+    .lb-footer__grid {
+        display: grid;
+        grid-template-columns: 1.4fr 0.8fr 0.8fr 1fr;
+        gap: 45px;
+    }
+
+    .lb-footer__logo {
+        width: fit-content;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--footer-white);
+        text-decoration: none;
+    }
+
+    .lb-footer__logo-icon {
+        width: 48px;
+        height: 48px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background-color: rgba(223, 238, 226, 0.16);
+        font-size: 25px;
+    }
+
+    .lb-footer__logo-title {
+        display: block;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 24px;
+        font-weight: 700;
+    }
+
+    .lb-footer__logo-subtitle {
+        display: block;
+        margin-top: 3px;
+        color: rgba(255, 255, 255, 0.58);
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+    }
+
+    .lb-footer__description {
+        max-width: 380px;
+        margin: 20px 0 0;
+        color: var(--footer-text);
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .lb-footer__social {
+        margin-top: 23px;
+        display: flex;
+        gap: 10px;
+    }
+
+    .lb-footer__social-link {
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.06);
+        color: var(--footer-white);
+        font-size: 14px;
+        font-weight: 800;
+        text-decoration: none;
+        transition:
+            transform 0.25s ease,
+            background-color 0.25s ease,
+            color 0.25s ease;
+    }
+
+    .lb-footer__social-link:hover,
+    .lb-footer__social-link:focus-visible {
+        background-color: var(--footer-green-light);
+        color: var(--footer-green-dark);
+        transform: translateY(-3px);
+        outline: none;
+    }
+
+    .lb-footer__title {
+        margin: 6px 0 20px;
+        color: var(--footer-white);
+        font-size: 17px;
+    }
+
+    .lb-footer__links,
+    .lb-footer__contact-list {
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 13px;
+        list-style: none;
+    }
+
+    .lb-footer__link {
+        width: fit-content;
+        color: var(--footer-text);
+        font-size: 14px;
+        text-decoration: none;
+        transition:
+            color 0.25s ease,
+            transform 0.25s ease;
+    }
+
+    .lb-footer__link:hover,
+    .lb-footer__link:focus-visible {
+        color: var(--footer-green-light);
+        transform: translateX(-4px);
+        outline: none;
+    }
+
+    .lb-footer__contact-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        color: var(--footer-text);
+        font-size: 14px;
+    }
+
+    .lb-footer__contact-icon {
+        flex: 0 0 auto;
+        width: 29px;
+        height: 29px;
+        display: grid;
+        place-items: center;
+        border-radius: 9px;
+        background-color: rgba(255, 255, 255, 0.08);
+        font-size: 13px;
+    }
+
+    .lb-footer__bottom {
+        margin-top: 65px;
+        padding: 24px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .lb-footer__copyright {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 13px;
+    }
+
+    .lb-footer__policies {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .lb-footer__policy-link {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 12px;
+        text-decoration: none;
+        transition: color 0.25s ease;
+    }
+
+    .lb-footer__policy-link:hover,
+    .lb-footer__policy-link:focus-visible {
+        color: var(--footer-green-light);
+        outline: none;
+    }
+
+    .lb-footer__back-to-top {
+        position: fixed;
+        right: 20px;
+        bottom: 82px;
+        z-index: 900;
+        width: 45px;
+        height: 45px;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(53, 95, 75, 0.15);
+        border-radius: 50%;
+        background-color: var(--footer-beige);
+        color: var(--footer-green-dark);
+        font-size: 20px;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow: 0 10px 25px rgba(41, 77, 60, 0.18);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(15px);
+        transition:
+            opacity 0.25s ease,
+            visibility 0.25s ease,
+            transform 0.25s ease,
+            background-color 0.25s ease;
+    }
+
+    .lb-footer__back-to-top.is-visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .lb-footer__back-to-top:hover {
+        background-color: var(--footer-green-light);
+    }
+
+    @media (max-width: 950px) {
+        .lb-footer__grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 600px) {
+        .lb-footer {
+            padding-top: 58px;
+        }
+
+        .lb-footer__container {
+            width: min(100% - 24px, 1180px);
+        }
+
+        .lb-footer__grid {
+            grid-template-columns: 1fr;
+            gap: 35px;
+        }
+
+        .lb-footer__bottom {
+            margin-top: 48px;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .lb-footer__policies {
+            justify-content: center;
+        }
+
+        .lb-footer__back-to-top {
+            right: 14px;
+            bottom: 75px;
+        }
+    }
+</style>
+
+<footer class="lb-footer">
+    <div class="lb-footer__container">
+        <div class="lb-footer__grid">
+            <div>
+                <a
+                    class="lb-footer__logo"
+                    href="index.html"
+                    aria-label="الانتقال إلى الصفحة الرئيسية"
+                >
+                    <span
+                        class="lb-footer__logo-icon"
+                        aria-hidden="true"
+                    >
+                        🌿
+                    </span>
+
+                    <span>
+                        <span class="lb-footer__logo-title">
+                            Leaf &amp; Bloom
+                        </span>
+
+                        <span class="lb-footer__logo-subtitle">
+                            Plant Shop
+                        </span>
+                    </span>
+                </a>
+
+                <p class="lb-footer__description">
+                    متجر متخصص في بيع النباتات الداخلية والخارجية
+                    والأصص ومستلزمات العناية، لنساعدك في إنشاء مساحة
+                    خضراء مليئة بالحياة.
+                </p>
+
+                <div
+                    class="lb-footer__social"
+                    aria-label="حسابات التواصل الاجتماعي"
+                >
+                    <a
+                        class="lb-footer__social-link"
+                        href="#"
+                        aria-label="إنستغرام"
+                        title="Instagram"
+                    >
+                        IG
+                    </a>
+
+                    <a
+                        class="lb-footer__social-link"
+                        href="#"
+                        aria-label="منصة إكس"
+                        title="X"
+                    >
+                        X
+                    </a>
+
+                    <a
+                        class="lb-footer__social-link"
+                        href="#"
+                        aria-label="تيك توك"
+                        title="TikTok"
+                    >
+                        TT
+                    </a>
+
+                    <a
+                        class="lb-footer__social-link"
+                        href="#"
+                        aria-label="واتساب"
+                        title="WhatsApp"
+                    >
+                        WA
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <h2 class="lb-footer__title">
+                    روابط سريعة
+                </h2>
+
+                <ul class="lb-footer__links">
+                    <li>
+                        <a
+                            class="lb-footer__link"
+                            href="index.html"
+                        >
+                            الرئيسية
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            class="lb-footer__link"
+                            href="#products"
+                        >
+                            النباتات
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            class="lb-footer__link"
+                            href="#categories"
+                        >
+                            التصنيفات
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            class="lb-footer__link"
+                            href="#about"
+                        >
+                            عن المتجر
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h2 class="lb-footer__title">
+                    خدمة العملاء
+                </h2>
+
+                <ul class="lb-footer__links">
+                    <li>
+                        <a class="lb-footer__link" href="#">
+                            الأسئلة الشائعة
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="lb-footer__link" href="#">
+                            سياسة الشحن
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="lb-footer__link" href="#">
+                            الاستبدال والاسترجاع
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="lb-footer__link" href="#">
+                            العناية بالنباتات
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h2 class="lb-footer__title">
+                    تواصلي معنا
+                </h2>
+
+                <ul class="lb-footer__contact-list">
+                    <li class="lb-footer__contact-item">
+                        <span
+                            class="lb-footer__contact-icon"
+                            aria-hidden="true"
+                        >
+                            📍
+                        </span>
+
+                        <span>
+                            أبها، المملكة العربية السعودية
+                        </span>
+                    </li>
+
+                    <li class="lb-footer__contact-item">
+                        <span
+                            class="lb-footer__contact-icon"
+                            aria-hidden="true"
+                        >
+                            ✉
+                        </span>
+
+                        <span>
+                            hello@leafandbloom.com
+                        </span>
+                    </li>
+
+                    <li class="lb-footer__contact-item">
+                        <span
+                            class="lb-footer__contact-icon"
+                            aria-hidden="true"
+                        >
+                            ☎
+                        </span>
+
+                        <span dir="ltr">
+                            +966 50 000 0000
+                        </span>
+                    </li>
+
+                    <li class="lb-footer__contact-item">
+                        <span
+                            class="lb-footer__contact-icon"
+                            aria-hidden="true"
+                        >
+                            🕘
+                        </span>
+
+                        <span>
+                            السبت – الخميس، 9 صباحًا – 9 مساءً
+                        </span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="lb-footer__bottom">
+            <p class="lb-footer__copyright">
+                جميع الحقوق محفوظة ©
+                <span id="footerCurrentYear"></span>
+                Leaf &amp; Bloom
+            </p>
+
+            <div class="lb-footer__policies">
+                <a
+                    class="lb-footer__policy-link"
+                    href="#"
+                >
+                    سياسة الخصوصية
+                </a>
+
+                <a
+                    class="lb-footer__policy-link"
+                    href="#"
+                >
+                    الشروط والأحكام
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <button
+        id="backToTopButton"
+        class="lb-footer__back-to-top"
+        type="button"
+        aria-label="العودة إلى أعلى الصفحة"
+        title="العودة إلى الأعلى"
+    >
+        ↑
+    </button>
+</footer>
+
+<script>
+    (() => {
+        "use strict";
+
+        const yearElement =
+            document.getElementById("footerCurrentYear");
+
+        const backToTopButton =
+            document.getElementById("backToTopButton");
+
+        if (yearElement) {
+            yearElement.textContent =
+                new Date().getFullYear().toString();
+        }
+
+        if (!backToTopButton) {
+            console.warn(
+                "Leaf & Bloom: زر العودة إلى الأعلى غير موجود."
+            );
+            return;
+        }
+
+        function updateBackToTopVisibility() {
+            const shouldShow = window.scrollY > 450;
+
+            backToTopButton.classList.toggle(
+                "is-visible",
+                shouldShow
+            );
+        }
+
+        backToTopButton.addEventListener("click", () => {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+
+        window.addEventListener(
+            "scroll",
+            updateBackToTopVisibility,
+            {
+                passive: true
+            }
+        );
+
+        updateBackToTopVisibility();
+    })();
+</script>

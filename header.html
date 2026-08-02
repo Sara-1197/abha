@@ -1,0 +1,949 @@
+<!-- ==========================================
+     Leaf & Bloom - Header Template
+     File: header.html
+=========================================== -->
+
+<style>
+    /* ==========================================
+       متغيرات وألوان الشريط العلوي
+    =========================================== */
+
+    .lb-header {
+        --header-green-dark: #355f4b;
+        --header-green: #6f9f7f;
+        --header-green-light: #dfeee2;
+        --header-green-extra-light: #f2f8f3;
+        --header-beige: #f5efe5;
+        --header-white: #ffffff;
+        --header-text: #26372f;
+        --header-muted: #76877d;
+
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+
+        width: 100%;
+
+        background-color:
+            rgba(255, 255, 255, 0.96);
+
+        border-bottom:
+            1px solid rgba(53, 95, 75, 0.12);
+
+        box-shadow:
+            0 4px 20px rgba(53, 95, 75, 0.07);
+
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+
+    .lb-header *,
+    .lb-header *::before,
+    .lb-header *::after {
+        box-sizing: border-box;
+    }
+
+    /* ==========================================
+       الحاوية
+    =========================================== */
+
+    .lb-header__container {
+        width: min(1180px, calc(100% - 40px));
+        min-height: 88px;
+        margin: 0 auto;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
+    }
+
+    /* ==========================================
+       الشعار
+    =========================================== */
+
+    .lb-header__logo {
+        min-width: max-content;
+
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+
+        color: var(--header-green-dark);
+
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    .lb-header__logo-image-wrapper {
+        position: relative;
+
+        flex: 0 0 auto;
+
+        width: 62px;
+        height: 62px;
+
+        display: grid;
+        place-items: center;
+
+        overflow: hidden;
+
+        border: 3px solid var(--header-white);
+        border-radius: 50%;
+
+        background:
+            linear-gradient(
+                145deg,
+                var(--header-green-light),
+                var(--header-beige)
+            );
+
+        box-shadow:
+            0 0 0 2px rgba(111, 159, 127, 0.28),
+            0 8px 20px rgba(53, 95, 75, 0.18);
+
+        transition:
+            transform 0.3s ease,
+            box-shadow 0.3s ease;
+    }
+
+    .lb-header__logo-image-wrapper::after {
+        content: "";
+
+        position: absolute;
+        inset: 3px;
+
+        border:
+            1px solid rgba(255, 255, 255, 0.7);
+
+        border-radius: 50%;
+
+        pointer-events: none;
+    }
+
+    .lb-header__logo-image {
+        width: 100%;
+        height: 100%;
+
+        display: block;
+
+        border-radius: 50%;
+
+        object-fit: cover;
+        object-position: center;
+
+        transition:
+            transform 0.35s ease,
+            filter 0.35s ease;
+    }
+
+    .lb-header__logo:hover
+    .lb-header__logo-image-wrapper {
+        transform:
+            translateY(-2px)
+            scale(1.04);
+
+        box-shadow:
+            0 0 0 3px rgba(111, 159, 127, 0.2),
+            0 12px 25px rgba(53, 95, 75, 0.23);
+    }
+
+    .lb-header__logo:hover
+    .lb-header__logo-image {
+        transform: scale(1.08);
+
+        filter: saturate(1.05);
+    }
+
+    .lb-header__logo:focus-visible {
+        border-radius: 12px;
+
+        outline:
+            3px solid rgba(111, 159, 127, 0.3);
+
+        outline-offset: 5px;
+    }
+
+    .lb-header__logo-text {
+        display: flex;
+        flex-direction: column;
+
+        line-height: 1.05;
+    }
+
+    .lb-header__logo-title {
+        color: var(--header-green-dark);
+
+        font-family:
+            Georgia,
+            "Times New Roman",
+            serif;
+
+        font-size: 23px;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+    }
+
+    .lb-header__logo-subtitle {
+        margin-top: 6px;
+
+        color: var(--header-muted);
+
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+    }
+
+    /* ==========================================
+       قائمة التنقل
+    =========================================== */
+
+    .lb-header__nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    .lb-header__nav-link {
+        position: relative;
+
+        padding: 12px 13px;
+
+        border-radius: 10px;
+
+        color: var(--header-text);
+
+        font-size: 15px;
+        font-weight: 600;
+
+        text-decoration: none;
+
+        transition:
+            color 0.25s ease,
+            background-color 0.25s ease,
+            transform 0.25s ease;
+    }
+
+    .lb-header__nav-link::after {
+        content: "";
+
+        position: absolute;
+        right: 13px;
+        bottom: 7px;
+        left: 13px;
+
+        height: 2px;
+
+        border-radius: 20px;
+
+        background-color: var(--header-green);
+
+        transform: scaleX(0);
+        transform-origin: center;
+
+        transition: transform 0.25s ease;
+    }
+
+    .lb-header__nav-link:hover,
+    .lb-header__nav-link:focus-visible,
+    .lb-header__nav-link.is-active {
+        color: var(--header-green-dark);
+
+        background-color:
+            var(--header-green-extra-light);
+
+        outline: none;
+
+        transform: translateY(-1px);
+    }
+
+    .lb-header__nav-link:hover::after,
+    .lb-header__nav-link:focus-visible::after,
+    .lb-header__nav-link.is-active::after {
+        transform: scaleX(1);
+    }
+
+    /* ==========================================
+       أزرار الحساب والسلة
+    =========================================== */
+
+    .lb-header__actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .lb-header__icon-button {
+        position: relative;
+
+        width: 43px;
+        height: 43px;
+
+        display: grid;
+        place-items: center;
+
+        border:
+            1px solid rgba(53, 95, 75, 0.14);
+
+        border-radius: 50%;
+
+        background-color: var(--header-white);
+        color: var(--header-green-dark);
+
+        font-size: 19px;
+
+        text-decoration: none;
+        cursor: pointer;
+
+        box-shadow:
+            0 5px 14px rgba(53, 95, 75, 0.06);
+
+        transition:
+            transform 0.25s ease,
+            background-color 0.25s ease,
+            border-color 0.25s ease,
+            box-shadow 0.25s ease;
+    }
+
+    .lb-header__icon-button:hover,
+    .lb-header__icon-button:focus-visible {
+        border-color: var(--header-green);
+
+        background-color:
+            var(--header-green-light);
+
+        box-shadow:
+            0 8px 18px rgba(53, 95, 75, 0.13);
+
+        transform: translateY(-2px);
+
+        outline: none;
+    }
+
+    .lb-header__cart-count {
+        position: absolute;
+        top: -5px;
+        right: -3px;
+
+        min-width: 19px;
+        height: 19px;
+        padding: 0 5px;
+
+        display: grid;
+        place-items: center;
+
+        border: 2px solid var(--header-white);
+        border-radius: 999px;
+
+        background-color:
+            var(--header-green-dark);
+
+        color: var(--header-white);
+
+        font-size: 10px;
+        font-weight: 700;
+        line-height: 1;
+    }
+
+    /* ==========================================
+       زر قائمة الجوال
+    =========================================== */
+
+    .lb-header__menu-button {
+        width: 44px;
+        height: 44px;
+
+        display: none;
+        place-items: center;
+
+        padding: 0;
+
+        border: 0;
+        border-radius: 12px;
+
+        background-color:
+            var(--header-green-light);
+
+        color: var(--header-green-dark);
+
+        cursor: pointer;
+
+        transition:
+            transform 0.25s ease,
+            background-color 0.25s ease;
+    }
+
+    .lb-header__menu-button:hover,
+    .lb-header__menu-button:focus-visible {
+        background-color: #cfe4d4;
+
+        transform: translateY(-2px);
+
+        outline: none;
+    }
+
+    .lb-header__menu-lines,
+    .lb-header__menu-lines::before,
+    .lb-header__menu-lines::after {
+        width: 21px;
+        height: 2px;
+
+        display: block;
+
+        border-radius: 10px;
+
+        background-color: currentColor;
+
+        transition:
+            top 0.25s ease,
+            transform 0.25s ease,
+            opacity 0.25s ease,
+            background-color 0.25s ease;
+    }
+
+    .lb-header__menu-lines {
+        position: relative;
+    }
+
+    .lb-header__menu-lines::before,
+    .lb-header__menu-lines::after {
+        content: "";
+
+        position: absolute;
+        left: 0;
+    }
+
+    .lb-header__menu-lines::before {
+        top: -7px;
+    }
+
+    .lb-header__menu-lines::after {
+        top: 7px;
+    }
+
+    .lb-header__menu-button.is-open
+    .lb-header__menu-lines {
+        background-color: transparent;
+    }
+
+    .lb-header__menu-button.is-open
+    .lb-header__menu-lines::before {
+        top: 0;
+
+        transform: rotate(45deg);
+    }
+
+    .lb-header__menu-button.is-open
+    .lb-header__menu-lines::after {
+        top: 0;
+
+        transform: rotate(-45deg);
+    }
+
+    /* ==========================================
+       الشاشات الصغيرة
+    =========================================== */
+
+    @media (max-width: 980px) {
+        .lb-header__container {
+            position: relative;
+
+            min-height: 80px;
+        }
+
+        .lb-header__menu-button {
+            display: grid;
+        }
+
+        .lb-header__nav {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            left: 0;
+
+            display: none;
+
+            padding: 14px;
+
+            flex-direction: column;
+            align-items: stretch;
+
+            border:
+                1px solid rgba(53, 95, 75, 0.12);
+
+            border-radius: 18px;
+
+            background-color:
+                var(--header-white);
+
+            box-shadow:
+                0 18px 45px rgba(53, 95, 75, 0.14);
+        }
+
+        .lb-header__nav.is-open {
+            display: flex;
+
+            animation:
+                lbHeaderMenuShow 0.25s ease;
+        }
+
+        .lb-header__nav-link {
+            width: 100%;
+
+            padding: 14px;
+
+            text-align: center;
+        }
+
+        .lb-header__nav-link::after {
+            display: none;
+        }
+
+        @keyframes lbHeaderMenuShow {
+            from {
+                opacity: 0;
+
+                transform: translateY(-8px);
+            }
+
+            to {
+                opacity: 1;
+
+                transform: translateY(0);
+            }
+        }
+    }
+
+    @media (max-width: 600px) {
+        .lb-header__container {
+            width:
+                min(100% - 24px, 1180px);
+
+            min-height: 74px;
+
+            gap: 9px;
+        }
+
+        .lb-header__logo {
+            gap: 8px;
+        }
+
+        .lb-header__logo-image-wrapper {
+            width: 49px;
+            height: 49px;
+
+            border-width: 2px;
+
+            box-shadow:
+                0 0 0 2px rgba(111, 159, 127, 0.22),
+                0 6px 15px rgba(53, 95, 75, 0.15);
+        }
+
+        .lb-header__logo-title {
+            font-size: 18px;
+        }
+
+        .lb-header__logo-subtitle {
+            display: none;
+        }
+
+        .lb-header__actions {
+            gap: 6px;
+        }
+
+        .lb-header__icon-button {
+            width: 39px;
+            height: 39px;
+
+            font-size: 17px;
+        }
+
+        .lb-header__account-button {
+            display: none;
+        }
+
+        .lb-header__menu-button {
+            width: 40px;
+            height: 40px;
+        }
+    }
+
+    @media (max-width: 390px) {
+        .lb-header__logo-image-wrapper {
+            width: 44px;
+            height: 44px;
+        }
+
+        .lb-header__logo-title {
+            font-size: 16px;
+        }
+
+        .lb-header__icon-button,
+        .lb-header__menu-button {
+            width: 37px;
+            height: 37px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .lb-header *,
+        .lb-header *::before,
+        .lb-header *::after {
+            animation-duration:
+                0.01ms !important;
+
+            animation-iteration-count:
+                1 !important;
+
+            transition-duration:
+                0.01ms !important;
+        }
+    }
+</style>
+
+<header class="lb-header">
+    <div class="lb-header__container">
+
+        <!-- شعار المتجر -->
+        <a
+            class="lb-header__logo"
+            href="index.html"
+            aria-label="الانتقال إلى الصفحة الرئيسية لمتجر Leaf and Bloom"
+        >
+            <span class="lb-header__logo-image-wrapper">
+                <img
+                    class="lb-header__logo-image"
+                    src="media/leafbloom.png"
+                    alt="شعار متجر Leaf and Bloom"
+                    width="62"
+                    height="62"
+                    loading="eager"
+                    decoding="async"
+                >
+            </span>
+
+            <span class="lb-header__logo-text">
+                <span class="lb-header__logo-title">
+                    Leaf &amp; Bloom
+                </span>
+
+                <span class="lb-header__logo-subtitle">
+                    Plant Shop
+                </span>
+            </span>
+        </a>
+
+        <!-- قائمة التنقل -->
+        <nav
+            id="mainNavigation"
+            class="lb-header__nav"
+            aria-label="القائمة الرئيسية"
+        >
+            <a
+                class="lb-header__nav-link"
+                href="index.html"
+                data-page="index.html"
+            >
+                الرئيسية
+            </a>
+
+            <a
+                class="lb-header__nav-link"
+                href="index.html#products"
+            >
+                النباتات
+            </a>
+
+            <a
+                class="lb-header__nav-link"
+                href="index.html#categories"
+            >
+                التصنيفات
+            </a>
+
+            <a
+                class="lb-header__nav-link"
+                href="index.html#about"
+            >
+                عن المتجر
+            </a>
+
+            <!-- زر صفحة التواصل الجديدة -->
+            <a
+                class="lb-header__nav-link"
+                href="contact.html"
+                data-page="contact.html"
+            >
+                تواصل معنا
+            </a>
+        </nav>
+
+        <!-- أزرار المستخدم والسلة والقائمة -->
+        <div class="lb-header__actions">
+
+            <a
+                class="lb-header__icon-button lb-header__account-button"
+                href="#"
+                aria-label="حساب المستخدم"
+                title="حسابي"
+            >
+                <span aria-hidden="true">
+                    👤
+                </span>
+            </a>
+
+            <a
+                class="lb-header__icon-button"
+                href="index.html#products"
+                aria-label="سلة التسوق"
+                title="سلة التسوق"
+            >
+                <span aria-hidden="true">
+                    🛒
+                </span>
+
+                <span
+                    id="headerCartCount"
+                    class="lb-header__cart-count"
+                    aria-label="عدد المنتجات في السلة: 0"
+                >
+                    0
+                </span>
+            </a>
+
+            <button
+                id="headerMenuButton"
+                class="lb-header__menu-button"
+                type="button"
+                aria-label="فتح القائمة"
+                aria-controls="mainNavigation"
+                aria-expanded="false"
+            >
+                <span
+                    class="lb-header__menu-lines"
+                    aria-hidden="true"
+                ></span>
+            </button>
+
+        </div>
+    </div>
+</header>
+
+<script>
+    (() => {
+        "use strict";
+
+        const menuButton =
+            document.getElementById(
+                "headerMenuButton"
+            );
+
+        const navigation =
+            document.getElementById(
+                "mainNavigation"
+            );
+
+        if (!menuButton || !navigation) {
+            console.warn(
+                "Leaf & Bloom: لم يتم العثور على عناصر قائمة الهيدر."
+            );
+
+            return;
+        }
+
+        /**
+         * إغلاق القائمة.
+         */
+        function closeMenu() {
+            navigation.classList.remove(
+                "is-open"
+            );
+
+            menuButton.classList.remove(
+                "is-open"
+            );
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+            menuButton.setAttribute(
+                "aria-label",
+                "فتح القائمة"
+            );
+        }
+
+        /**
+         * فتح أو إغلاق القائمة.
+         */
+        function toggleMenu() {
+            const isOpen =
+                navigation.classList.toggle(
+                    "is-open"
+                );
+
+            menuButton.classList.toggle(
+                "is-open",
+                isOpen
+            );
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
+
+            menuButton.setAttribute(
+                "aria-label",
+                isOpen
+                    ? "إغلاق القائمة"
+                    : "فتح القائمة"
+            );
+        }
+
+        /**
+         * تحديد رابط الصفحة المفتوحة.
+         */
+        function markCurrentPage() {
+            const currentPage =
+                window.location.pathname
+                    .split("/")
+                    .pop() || "index.html";
+
+            navigation
+                .querySelectorAll(
+                    "[data-page]"
+                )
+                .forEach((link) => {
+                    const linkPage =
+                        link.getAttribute(
+                            "data-page"
+                        );
+
+                    const isCurrent =
+                        linkPage === currentPage;
+
+                    link.classList.toggle(
+                        "is-active",
+                        isCurrent
+                    );
+
+                    if (isCurrent) {
+                        link.setAttribute(
+                            "aria-current",
+                            "page"
+                        );
+                    } else {
+                        link.removeAttribute(
+                            "aria-current"
+                        );
+                    }
+                });
+        }
+
+        menuButton.addEventListener(
+            "click",
+            (event) => {
+                event.stopPropagation();
+
+                toggleMenu();
+            }
+        );
+
+        navigation
+            .querySelectorAll("a")
+            .forEach((link) => {
+                link.addEventListener(
+                    "click",
+                    closeMenu
+                );
+            });
+
+        document.addEventListener(
+            "click",
+            (event) => {
+                const clickedInsideHeader =
+                    event.target.closest(
+                        ".lb-header"
+                    );
+
+                if (
+                    !clickedInsideHeader &&
+                    navigation.classList.contains(
+                        "is-open"
+                    )
+                ) {
+                    closeMenu();
+                }
+            }
+        );
+
+        document.addEventListener(
+            "keydown",
+            (event) => {
+                if (
+                    event.key === "Escape" &&
+                    navigation.classList.contains(
+                        "is-open"
+                    )
+                ) {
+                    closeMenu();
+
+                    menuButton.focus();
+                }
+            }
+        );
+
+        window.addEventListener(
+            "resize",
+            () => {
+                if (window.innerWidth > 980) {
+                    closeMenu();
+                }
+            }
+        );
+
+        window.addEventListener(
+            "leafBloomCartUpdated",
+            (event) => {
+                const cartCountElement =
+                    document.getElementById(
+                        "headerCartCount"
+                    );
+
+                if (!cartCountElement) {
+                    return;
+                }
+
+                const receivedCount =
+                    Number(
+                        event.detail?.count ?? 0
+                    );
+
+                const safeCount =
+                    Number.isFinite(
+                        receivedCount
+                    ) &&
+                    receivedCount >= 0
+                        ? Math.floor(
+                            receivedCount
+                        )
+                        : 0;
+
+                cartCountElement.textContent =
+                    safeCount > 99
+                        ? "99+"
+                        : String(safeCount);
+
+                cartCountElement.setAttribute(
+                    "aria-label",
+                    `عدد المنتجات في السلة: ${safeCount}`
+                );
+            }
+        );
+
+        markCurrentPage();
+    })();
+</script>

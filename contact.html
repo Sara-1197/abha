@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="تواصل مع متجر Leaf & Bloom للاستفسار عن النباتات والطلبات وخدمات العناية بالنباتات."
+    >
+
+    <title>تواصل معنا | Leaf & Bloom</title>
+
+    <style>
+        /* ==========================================
+           متغيرات وألوان الصفحة
+        ========================================== */
+
+        :root {
+            --green-dark: #355f4b;
+            --green: #6f9f7f;
+            --green-light: #dfeee2;
+            --green-extra-light: #f2f8f3;
+
+            --beige: #f5efe5;
+            --beige-light: #fbf8f2;
+
+            --white: #ffffff;
+            --text: #26372f;
+            --muted: #76877d;
+
+            --border: rgba(53, 95, 75, 0.14);
+            --shadow: 0 18px 45px rgba(53, 95, 75, 0.11);
+
+            --error: #a64040;
+            --success: #347153;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+
+            display: flex;
+            flex-direction: column;
+
+            background:
+                radial-gradient(
+                    circle at top right,
+                    rgba(223, 238, 226, 0.8),
+                    transparent 35%
+                ),
+                linear-gradient(
+                    180deg,
+                    #ffffff 0%,
+                    #fbf8f2 100%
+                );
+
+            color: var(--text);
+
+            font-family:
+                Arial,
+                Tahoma,
+                sans-serif;
+
+            line-height: 1.8;
+        }
+
+        button,
+        input,
+        textarea,
+        select {
+            font: inherit;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        #header-container,
+        #footer-container {
+            width: 100%;
+        }
+
+        .contact-page {
+            flex: 1;
+        }
+
+        .contact-container {
+            width: min(1160px, calc(100% - 40px));
+            margin: 0 auto;
+        }
+
+        /* ==========================================
+           البنر العلوي
+        ========================================== */
+
+        .contact-hero {
+            position: relative;
+
+            padding: 85px 0 65px;
+
+            overflow: hidden;
+        }
+
+        .contact-hero::before {
+            content: "";
+
+            position: absolute;
+            top: 20px;
+            right: -90px;
+
+            width: 280px;
+            height: 280px;
+
+            border-radius: 50%;
+
+            background-color: rgba(223, 238, 226, 0.75);
+
+            pointer-events: none;
+        }
+
+        .contact-hero::after {
+            content: "";
+
+            position: absolute;
+            bottom: 0;
+            left: -65px;
+
+            width: 210px;
+            height: 210px;
+
+            border-radius: 50%;
+
+            background-color: rgba(245, 239, 229, 0.9);
+
+            pointer-events: none;
+        }
+
+        .contact-hero__content {
+            position: relative;
+            z-index: 1;
+
+            max-width: 760px;
+            margin: 0 auto;
+
+            text-align: center;
+        }
+
+        .contact-hero__badge {
+            width: max-content;
+            margin: 0 auto 18px;
+            padding: 8px 18px;
+
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            border: 1px solid rgba(111, 159, 127, 0.3);
+            border-radius: 999px;
+
+            background-color: rgba(255, 255, 255, 0.8);
+            color: var(--green-dark);
+
+            font-size: 14px;
+            font-weight: 700;
+
+            box-shadow:
+                0 8px 20px rgba(53, 95, 75, 0.07);
+        }
+
+        .contact-hero__title {
+            margin: 0;
+
+            color: var(--green-dark);
+
+            font-family:
+                Georgia,
+                "Times New Roman",
+                serif;
+
+            font-size: clamp(40px, 6vw, 65px);
+            line-height: 1.2;
+        }
+
+        .contact-hero__description {
+            max-width: 650px;
+            margin: 20px auto 0;
+
+            color: var(--muted);
+
+            font-size: 18px;
+            line-height: 2;
+        }
+
+        /* ==========================================
+           قسم التواصل
+        ========================================== */
+
+        .contact-section {
+            padding: 20px 0 95px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns:
+                minmax(280px, 0.85fr)
+                minmax(400px, 1.35fr);
+
+            gap: 28px;
+            align-items: start;
+        }
+
+        /* ==========================================
+           معلومات التواصل
+        ========================================== */
+
+        .contact-info {
+            display: grid;
+            gap: 18px;
+        }
+
+        .contact-info__intro,
+        .contact-info__card,
+        .contact-hours,
+        .contact-form-card {
+            border: 1px solid var(--border);
+            border-radius: 25px;
+
+            background-color: rgba(255, 255, 255, 0.94);
+
+            box-shadow: var(--shadow);
+        }
+
+        .contact-info__intro {
+            position: relative;
+
+            padding: 30px;
+
+            overflow: hidden;
+        }
+
+        .contact-info__intro::after {
+            content: "🌿";
+
+            position: absolute;
+            bottom: -30px;
+            left: -10px;
+
+            font-size: 95px;
+
+            opacity: 0.08;
+            transform: rotate(-15deg);
+        }
+
+        .contact-info__title {
+            margin: 0 0 10px;
+
+            color: var(--green-dark);
+
+            font-size: 25px;
+        }
+
+        .contact-info__description {
+            margin: 0;
+
+            color: var(--muted);
+        }
+
+        .contact-info__cards {
+            display: grid;
+            gap: 14px;
+        }
+
+        .contact-info__card {
+            padding: 19px;
+
+            display: flex;
+            align-items: center;
+            gap: 14px;
+
+            text-decoration: none;
+
+            transition:
+                transform 0.25s ease,
+                border-color 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        .contact-info__card:hover,
+        .contact-info__card:focus-visible {
+            border-color: var(--green);
+
+            box-shadow:
+                0 18px 40px rgba(53, 95, 75, 0.16);
+
+            transform: translateY(-3px);
+
+            outline: none;
+        }
+
+        .contact-info__icon {
+            flex: 0 0 auto;
+
+            width: 52px;
+            height: 52px;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 17px;
+
+            background-color: var(--green-light);
+            color: var(--green-dark);
+
+            font-size: 23px;
+        }
+
+        .contact-info__label {
+            display: block;
+
+            color: var(--muted);
+
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .contact-info__value {
+            display: block;
+            margin-top: 2px;
+
+            color: var(--green-dark);
+
+            font-size: 16px;
+            font-weight: 700;
+
+            overflow-wrap: anywhere;
+        }
+
+        .contact-hours {
+            padding: 23px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    var(--green-extra-light),
+                    var(--beige-light)
+                );
+        }
+
+        .contact-hours__title {
+            margin: 0 0 12px;
+
+            color: var(--green-dark);
+
+            font-size: 19px;
+        }
+
+        .contact-hours__row {
+            padding: 8px 0;
+
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+
+            color: var(--muted);
+
+            font-size: 14px;
+        }
+
+        .contact-hours__row + .contact-hours__row {
+            border-top:
+                1px dashed rgba(53, 95, 75, 0.17);
+        }
+
+        .contact-hours__time {
+            color: var(--green-dark);
+            font-weight: 700;
+        }
+
+        /* ==========================================
+           نموذج التواصل
+        ========================================== */
+
+        .contact-form-card {
+            padding: 36px;
+        }
+
+        .contact-form-card__header {
+            margin-bottom: 28px;
+        }
+
+        .contact-form-card__title {
+            margin: 0;
+
+            color: var(--green-dark);
+
+            font-size: 30px;
+        }
+
+        .contact-form-card__description {
+            margin: 8px 0 0;
+
+            color: var(--muted);
+        }
+
+        .contact-form {
+            display: grid;
+            gap: 20px;
+        }
+
+        .contact-form__row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .contact-form__group {
+            display: grid;
+            gap: 8px;
+        }
+
+        .contact-form__label {
+            color: var(--text);
+
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .contact-form__required {
+            color: var(--error);
+        }
+
+        .contact-form__input,
+        .contact-form__select,
+        .contact-form__textarea {
+            width: 100%;
+
+            border:
+                1px solid rgba(53, 95, 75, 0.2);
+
+            border-radius: 14px;
+
+            background-color: #fcfdfc;
+            color: var(--text);
+
+            outline: none;
+
+            transition:
+                border-color 0.25s ease,
+                box-shadow 0.25s ease,
+                background-color 0.25s ease;
+        }
+
+        .contact-form__input,
+        .contact-form__select {
+            min-height: 52px;
+            padding: 0 15px;
+        }
+
+        .contact-form__textarea {
+            min-height: 150px;
+            padding: 14px 15px;
+
+            resize: vertical;
+        }
+
+        .contact-form__input::placeholder,
+        .contact-form__textarea::placeholder {
+            color: #9ba69f;
+        }
+
+        .contact-form__input:focus,
+        .contact-form__select:focus,
+        .contact-form__textarea:focus {
+            border-color: var(--green);
+
+            background-color: var(--white);
+
+            box-shadow:
+                0 0 0 4px rgba(111, 159, 127, 0.14);
+        }
+
+        .contact-form__input[aria-invalid="true"],
+        .contact-form__select[aria-invalid="true"],
+        .contact-form__textarea[aria-invalid="true"] {
+            border-color: var(--error);
+
+            box-shadow:
+                0 0 0 4px rgba(166, 64, 64, 0.1);
+        }
+
+        .contact-form__error {
+            min-height: 18px;
+
+            color: var(--error);
+
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .contact-form__button {
+            min-height: 55px;
+            padding: 12px 28px;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
+            border: 0;
+            border-radius: 15px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--green-dark),
+                    var(--green)
+                );
+
+            color: var(--white);
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 12px 25px rgba(53, 95, 75, 0.24);
+
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease,
+                opacity 0.25s ease;
+        }
+
+        .contact-form__button:hover,
+        .contact-form__button:focus-visible {
+            box-shadow:
+                0 16px 32px rgba(53, 95, 75, 0.31);
+
+            transform: translateY(-2px);
+
+            outline: none;
+        }
+
+        .contact-form__button:disabled {
+            cursor: not-allowed;
+
+            opacity: 0.65;
+            transform: none;
+        }
+
+        .contact-form__status {
+            display: none;
+
+            padding: 14px 16px;
+
+            border-radius: 13px;
+
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .contact-form__status.is-success {
+            display: block;
+
+            border:
+                1px solid rgba(52, 113, 83, 0.2);
+
+            background-color:
+                rgba(223, 238, 226, 0.8);
+
+            color: var(--success);
+        }
+
+        .contact-form__status.is-error {
+            display: block;
+
+            border:
+                1px solid rgba(166, 64, 64, 0.18);
+
+            background-color:
+                rgba(166, 64, 64, 0.07);
+
+            color: var(--error);
+        }
+
+        .contact-form__privacy {
+            margin: 0;
+
+            color: var(--muted);
+
+            font-size: 12px;
+            text-align: center;
+        }
+
+        /* ==========================================
+           الأسئلة الشائعة
+        ========================================== */
+
+        .contact-faq {
+            padding: 0 0 95px;
+        }
+
+        .contact-faq__heading {
+            max-width: 650px;
+            margin: 0 auto 35px;
+
+            text-align: center;
+        }
+
+        .contact-faq__title {
+            margin: 0;
+
+            color: var(--green-dark);
+
+            font-size: 32px;
+        }
+
+        .contact-faq__description {
+            margin: 10px 0 0;
+
+            color: var(--muted);
+        }
+
+        .contact-faq__list {
+            max-width: 850px;
+            margin: 0 auto;
+
+            display: grid;
+            gap: 13px;
+        }
+
+        .contact-faq__item {
+            border: 1px solid var(--border);
+            border-radius: 18px;
+
+            background-color: rgba(255, 255, 255, 0.92);
+
+            overflow: hidden;
+        }
+
+        .contact-faq__question {
+            width: 100%;
+            min-height: 66px;
+            padding: 17px 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+
+            border: 0;
+
+            background-color: transparent;
+            color: var(--text);
+
+            text-align: right;
+            font-weight: 800;
+
+            cursor: pointer;
+        }
+
+        .contact-faq__question:hover,
+        .contact-faq__question:focus-visible {
+            background-color: var(--green-extra-light);
+
+            outline: none;
+        }
+
+        .contact-faq__symbol {
+            flex: 0 0 auto;
+
+            width: 29px;
+            height: 29px;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 50%;
+
+            background-color: var(--green-light);
+            color: var(--green-dark);
+
+            font-size: 19px;
+
+            transition: transform 0.25s ease;
+        }
+
+        .contact-faq__answer {
+            display: none;
+
+            padding: 0 20px 20px;
+
+            color: var(--muted);
+        }
+
+        .contact-faq__answer p {
+            margin: 0;
+        }
+
+        .contact-faq__item.is-open
+        .contact-faq__answer {
+            display: block;
+        }
+
+        .contact-faq__item.is-open
+        .contact-faq__symbol {
+            transform: rotate(45deg);
+        }
+
+        /* ==========================================
+           التجاوب
+        ========================================== */
+
+        @media (max-width: 900px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+            }
+
+            .contact-info__intro,
+            .contact-hours {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .contact-container {
+                width: min(100% - 24px, 1160px);
+            }
+
+            .contact-hero {
+                padding: 65px 0 50px;
+            }
+
+            .contact-hero__description {
+                font-size: 16px;
+            }
+
+            .contact-section {
+                padding-bottom: 75px;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info__intro,
+            .contact-hours {
+                grid-column: auto;
+            }
+
+            .contact-form-card {
+                padding: 25px 18px;
+
+                border-radius: 21px;
+            }
+
+            .contact-form__row {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .contact-faq {
+                padding-bottom: 75px;
+            }
+
+            .contact-faq__title {
+                font-size: 27px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- الشريط العلوي -->
+    <div id="header-container"></div>
+
+    <main class="contact-page">
+
+        <!-- البنر -->
+        <section class="contact-hero">
+            <div class="contact-container">
+                <div class="contact-hero__content">
+
+                    <span class="contact-hero__badge">
+                        <span aria-hidden="true">🌱</span>
+                        يسعدنا التواصل معك
+                    </span>
+
+                    <h1 class="contact-hero__title">
+                        تواصل معنا
+                    </h1>
+
+                    <p class="contact-hero__description">
+                        نحن هنا للإجابة عن استفساراتك ومساعدتك
+                        في اختيار النباتات المناسبة لمنزلك،
+                        بالإضافة إلى متابعة الطلبات وتقديم
+                        نصائح العناية بالنباتات.
+                    </p>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- نموذج ومعلومات التواصل -->
+        <section
+            class="contact-section"
+            aria-labelledby="contactFormTitle"
+        >
+            <div class="contact-container">
+                <div class="contact-grid">
+
+                    <!-- معلومات التواصل -->
+                    <aside
+                        class="contact-info"
+                        aria-label="معلومات التواصل"
+                    >
+                        <div class="contact-info__intro">
+                            <h2 class="contact-info__title">
+                                لنبقَ على تواصل
+                            </h2>
+
+                            <p class="contact-info__description">
+                                تواصلي معنا عبر الهاتف أو البريد
+                                الإلكتروني، وسنرد عليك في أقرب وقت.
+                            </p>
+                        </div>
+
+                        <div class="contact-info__cards">
+
+                            <a
+                                class="contact-info__card"
+                                href="tel:+966500000000"
+                            >
+                                <span
+                                    class="contact-info__icon"
+                                    aria-hidden="true"
+                                >
+                                    ☎️
+                                </span>
+
+                                <span>
+                                    <span class="contact-info__label">
+                                        رقم التواصل
+                                    </span>
+
+                                    <span class="contact-info__value">
+                                        050 000 0000
+                                    </span>
+                                </span>
+                            </a>
+
+                            <a
+                                class="contact-info__card"
+                                href="mailto:hello@leafandbloom.com"
+                            >
+                                <span
+                                    class="contact-info__icon"
+                                    aria-hidden="true"
+                                >
+                                    ✉️
+                                </span>
+
+                                <span>
+                                    <span class="contact-info__label">
+                                        البريد الإلكتروني
+                                    </span>
+
+                                    <span class="contact-info__value">
+                                        hello@leafandbloom.com
+                                    </span>
+                                </span>
+                            </a>
+
+                            <div class="contact-info__card">
+                                <span
+                                    class="contact-info__icon"
+                                    aria-hidden="true"
+                                >
+                                    📍
+                                </span>
+
+                                <span>
+                                    <span class="contact-info__label">
+                                        موقع المتجر
+                                    </span>
+
+                                    <span class="contact-info__value">
+                                        أبها، المملكة العربية السعودية
+                                    </span>
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <div class="contact-hours">
+                            <h3 class="contact-hours__title">
+                                ساعات العمل
+                            </h3>
+
+                            <div class="contact-hours__row">
+                                <span>
+                                    الأحد – الخميس
+                                </span>
+
+                                <span class="contact-hours__time">
+                                    9:00 ص – 9:00 م
+                                </span>
+                            </div>
+
+                            <div class="contact-hours__row">
+                                <span>
+                                    الجمعة
+                                </span>
+
+                                <span class="contact-hours__time">
+                                    4:00 م – 10:00 م
+                                </span>
+                            </div>
+
+                            <div class="contact-hours__row">
+                                <span>
+                                    السبت
+                                </span>
+
+                                <span class="contact-hours__time">
+                                    10:00 ص – 8:00 م
+                                </span>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <!-- نموذج التواصل -->
+                    <div class="contact-form-card">
+
+                        <div class="contact-form-card__header">
+                            <h2
+                                id="contactFormTitle"
+                                class="contact-form-card__title"
+                            >
+                                أرسل لنا رسالة
+                            </h2>
+
+                            <p class="contact-form-card__description">
+                                اكتب بياناتك ورسالتك وسنتواصل معك
+                                في أقرب وقت ممكن.
+                            </p>
+                        </div>
+
+                        <form
+                            id="contactForm"
+                            class="contact-form"
+                            action="#"
+                            method="post"
+                            novalidate
+                        >
+                            <div class="contact-form__row">
+
+                                <div class="contact-form__group">
+                                    <label
+                                        class="contact-form__label"
+                                        for="contactName"
+                                    >
+                                        الاسم الكامل
+
+                                        <span class="contact-form__required">
+                                            *
+                                        </span>
+                                    </label>
+
+                                    <input
+                                        id="contactName"
+                                        class="contact-form__input"
+                                        type="text"
+                                        name="name"
+                                        placeholder="اكتب اسمك الكامل"
+                                        minlength="2"
+                                        maxlength="70"
+                                        autocomplete="name"
+                                        required
+                                    >
+
+                                    <span
+                                        id="contactNameError"
+                                        class="contact-form__error"
+                                        aria-live="polite"
+                                    ></span>
+                                </div>
+
+                                <div class="contact-form__group">
+                                    <label
+                                        class="contact-form__label"
+                                        for="contactPhone"
+                                    >
+                                        رقم الجوال
+
+                                        <span class="contact-form__required">
+                                            *
+                                        </span>
+                                    </label>
+
+                                    <input
+                                        id="contactPhone"
+                                        class="contact-form__input"
+                                        type="tel"
+                                        name="phone"
+                                        placeholder="05xxxxxxxx"
+                                        inputmode="tel"
+                                        maxlength="15"
+                                        autocomplete="tel"
+                                        required
+                                    >
+
+                                    <span
+                                        id="contactPhoneError"
+                                        class="contact-form__error"
+                                        aria-live="polite"
+                                    ></span>
+                                </div>
+
+                            </div>
+
+                            <div class="contact-form__row">
+
+                                <div class="contact-form__group">
+                                    <label
+                                        class="contact-form__label"
+                                        for="contactEmail"
+                                    >
+                                        البريد الإلكتروني
+
+                                        <span class="contact-form__required">
+                                            *
+                                        </span>
+                                    </label>
+
+                                    <input
+                                        id="contactEmail"
+                                        class="contact-form__input"
+                                        type="email"
+                                        name="email"
+                                        placeholder="name@example.com"
+                                        maxlength="120"
+                                        autocomplete="email"
+                                        required
+                                    >
+
+                                    <span
+                                        id="contactEmailError"
+                                        class="contact-form__error"
+                                        aria-live="polite"
+                                    ></span>
+                                </div>
+
+                                <div class="contact-form__group">
+                                    <label
+                                        class="contact-form__label"
+                                        for="contactSubject"
+                                    >
+                                        نوع الاستفسار
+
+                                        <span class="contact-form__required">
+                                            *
+                                        </span>
+                                    </label>
+
+                                    <select
+                                        id="contactSubject"
+                                        class="contact-form__select"
+                                        name="subject"
+                                        required
+                                    >
+                                        <option value="">
+                                            اختر نوع الاستفسار
+                                        </option>
+
+                                        <option value="order">
+                                            استفسار عن طلب
+                                        </option>
+
+                                        <option value="plants">
+                                            اختيار نبات مناسب
+                                        </option>
+
+                                        <option value="care">
+                                            العناية بالنباتات
+                                        </option>
+
+                                        <option value="delivery">
+                                            التوصيل والشحن
+                                        </option>
+
+                                        <option value="other">
+                                            استفسار آخر
+                                        </option>
+                                    </select>
+
+                                    <span
+                                        id="contactSubjectError"
+                                        class="contact-form__error"
+                                        aria-live="polite"
+                                    ></span>
+                                </div>
+
+                            </div>
+
+                            <div class="contact-form__group">
+                                <label
+                                    class="contact-form__label"
+                                    for="contactMessage"
+                                >
+                                    رسالتك
+
+                                    <span class="contact-form__required">
+                                        *
+                                    </span>
+                                </label>
+
+                                <textarea
+                                    id="contactMessage"
+                                    class="contact-form__textarea"
+                                    name="message"
+                                    placeholder="اكتب تفاصيل استفسارك هنا..."
+                                    minlength="10"
+                                    maxlength="1000"
+                                    required
+                                ></textarea>
+
+                                <span
+                                    id="contactMessageError"
+                                    class="contact-form__error"
+                                    aria-live="polite"
+                                ></span>
+                            </div>
+
+                            <div
+                                id="contactFormStatus"
+                                class="contact-form__status"
+                                role="status"
+                                aria-live="polite"
+                            ></div>
+
+                            <button
+                                id="contactSubmitButton"
+                                class="contact-form__button"
+                                type="submit"
+                            >
+                                <span aria-hidden="true">
+                                    ✉️
+                                </span>
+
+                                إرسال الرسالة
+                            </button>
+
+                            <p class="contact-form__privacy">
+                                لن تتم مشاركة بياناتك مع أي جهة أخرى.
+                            </p>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- الأسئلة الشائعة -->
+        <section
+            class="contact-faq"
+            aria-labelledby="faqTitle"
+        >
+            <div class="contact-container">
+
+                <div class="contact-faq__heading">
+                    <h2
+                        id="faqTitle"
+                        class="contact-faq__title"
+                    >
+                        الأسئلة الشائعة
+                    </h2>
+
+                    <p class="contact-faq__description">
+                        إجابات سريعة عن أكثر الاستفسارات شيوعًا.
+                    </p>
+                </div>
+
+                <div class="contact-faq__list">
+
+                    <article class="contact-faq__item">
+                        <button
+                            class="contact-faq__question"
+                            type="button"
+                            aria-expanded="false"
+                        >
+                            <span>
+                                كيف أختار النبات المناسب لمنزلي؟
+                            </span>
+
+                            <span
+                                class="contact-faq__symbol"
+                                aria-hidden="true"
+                            >
+                                +
+                            </span>
+                        </button>
+
+                        <div class="contact-faq__answer">
+                            <p>
+                                يعتمد اختيار النبات على مستوى الإضاءة
+                                داخل المنزل ودرجة الحرارة والوقت
+                                المتاح للعناية به. يمكنك إرسال تفاصيل
+                                المكان وسنساعدك في الاختيار.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="contact-faq__item">
+                        <button
+                            class="contact-faq__question"
+                            type="button"
+                            aria-expanded="false"
+                        >
+                            <span>
+                                هل تتوفر خدمة توصيل النباتات؟
+                            </span>
+
+                            <span
+                                class="contact-faq__symbol"
+                                aria-hidden="true"
+                            >
+                                +
+                            </span>
+                        </button>
+
+                        <div class="contact-faq__answer">
+                            <p>
+                                نعم، تتوفر خدمة التوصيل ويتم تغليف
+                                النباتات بعناية للمحافظة عليها أثناء
+                                عملية النقل والتوصيل.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="contact-faq__item">
+                        <button
+                            class="contact-faq__question"
+                            type="button"
+                            aria-expanded="false"
+                        >
+                            <span>
+                                هل يمكن تعديل الطلب بعد إرساله؟
+                            </span>
+
+                            <span
+                                class="contact-faq__symbol"
+                                aria-hidden="true"
+                            >
+                                +
+                            </span>
+                        </button>
+
+                        <div class="contact-faq__answer">
+                            <p>
+                                يمكن تعديل الطلب قبل بدء تجهيزه.
+                                تواصل معنا مع ذكر رقم الطلب حتى
+                                نتمكن من مساعدتك.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- الشريط السفلي -->
+    <div id="footer-container"></div>
+
+    <script>
+        (() => {
+            "use strict";
+
+            /**
+             * تحميل قالب HTML خارجي.
+             *
+             * @param {string} containerId
+             * @param {string} filePath
+             */
+            async function loadTemplate(
+                containerId,
+                filePath
+            ) {
+                const container =
+                    document.getElementById(
+                        containerId
+                    );
+
+                if (!container) {
+                    console.warn(
+                        `لم يتم العثور على العنصر: ${containerId}`
+                    );
+
+                    return;
+                }
+
+                try {
+                    const response =
+                        await fetch(filePath, {
+                            method: "GET",
+                            cache: "no-cache"
+                        });
+
+                    if (!response.ok) {
+                        throw new Error(
+                            `فشل تحميل ${filePath}`
+                        );
+                    }
+
+                    const html =
+                        await response.text();
+
+                    container.innerHTML = html;
+
+                    /*
+                     * تشغيل ملفات JavaScript الموجودة
+                     * داخل القالب المحمل.
+                     */
+
+                    container
+                        .querySelectorAll("script")
+                        .forEach((oldScript) => {
+                            const newScript =
+                                document.createElement(
+                                    "script"
+                                );
+
+                            Array
+                                .from(oldScript.attributes)
+                                .forEach((attribute) => {
+                                    newScript.setAttribute(
+                                        attribute.name,
+                                        attribute.value
+                                    );
+                                });
+
+                            newScript.textContent =
+                                oldScript.textContent;
+
+                            oldScript.replaceWith(
+                                newScript
+                            );
+                        });
+                } catch (error) {
+                    console.error(
+                        "تعذر تحميل القالب:",
+                        error
+                    );
+
+                    container.innerHTML = `
+                        <div
+                            style="
+                                padding: 16px;
+                                text-align: center;
+                                background: #fff5f5;
+                                color: #a64040;
+                            "
+                        >
+                            تعذر تحميل جزء من الصفحة.
+                            شغّلي المشروع باستخدام Live Server.
+                        </div>
+                    `;
+                }
+            }
+
+            Promise.all([
+                loadTemplate(
+                    "header-container",
+                    "header.html"
+                ),
+
+                loadTemplate(
+                    "footer-container",
+                    "footer.html"
+                )
+            ]);
+
+            const form =
+                document.getElementById(
+                    "contactForm"
+                );
+
+            const submitButton =
+                document.getElementById(
+                    "contactSubmitButton"
+                );
+
+            const formStatus =
+                document.getElementById(
+                    "contactFormStatus"
+                );
+
+            const fields = {
+                name: {
+                    input:
+                        document.getElementById(
+                            "contactName"
+                        ),
+
+                    error:
+                        document.getElementById(
+                            "contactNameError"
+                        )
+                },
+
+                phone: {
+                    input:
+                        document.getElementById(
+                            "contactPhone"
+                        ),
+
+                    error:
+                        document.getElementById(
+                            "contactPhoneError"
+                        )
+                },
+
+                email: {
+                    input:
+                        document.getElementById(
+                            "contactEmail"
+                        ),
+
+                    error:
+                        document.getElementById(
+                            "contactEmailError"
+                        )
+                },
+
+                subject: {
+                    input:
+                        document.getElementById(
+                            "contactSubject"
+                        ),
+
+                    error:
+                        document.getElementById(
+                            "contactSubjectError"
+                        )
+                },
+
+                message: {
+                    input:
+                        document.getElementById(
+                            "contactMessage"
+                        ),
+
+                    error:
+                        document.getElementById(
+                            "contactMessageError"
+                        )
+                }
+            };
+
+            /**
+             * تنظيف النصوص المدخلة.
+             *
+             * @param {string} value
+             * @returns {string}
+             */
+            function cleanText(value) {
+                return String(value ?? "")
+                    .replace(/[<>]/g, "")
+                    .trim();
+            }
+
+            /**
+             * عرض خطأ أسفل الحقل.
+             *
+             * @param {object} field
+             * @param {string} message
+             */
+            function setError(field, message) {
+                if (!field?.input || !field?.error) {
+                    return;
+                }
+
+                field.input.setAttribute(
+                    "aria-invalid",
+                    message ? "true" : "false"
+                );
+
+                field.error.textContent = message;
+            }
+
+            /**
+             * التحقق من النموذج.
+             *
+             * @returns {boolean}
+             */
+            function validateForm() {
+                let isValid = true;
+
+                const name =
+                    cleanText(fields.name.input.value);
+
+                const phone =
+                    cleanText(fields.phone.input.value)
+                        .replace(/\s+/g, "");
+
+                const email =
+                    cleanText(fields.email.input.value);
+
+                const subject =
+                    cleanText(fields.subject.input.value);
+
+                const message =
+                    cleanText(fields.message.input.value);
+
+                const phonePattern =
+                    /^(?:\+966|00966|966|0)?5\d{8}$/;
+
+                const emailPattern =
+                    /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+                if (name.length < 2) {
+                    setError(
+                        fields.name,
+                        "يرجى كتابة اسم صحيح."
+                    );
+
+                    isValid = false;
+                } else {
+                    setError(fields.name, "");
+                }
+
+                if (!phonePattern.test(phone)) {
+                    setError(
+                        fields.phone,
+                        "يرجى كتابة رقم جوال سعودي صحيح."
+                    );
+
+                    isValid = false;
+                } else {
+                    setError(fields.phone, "");
+                }
+
+                if (!emailPattern.test(email)) {
+                    setError(
+                        fields.email,
+                        "يرجى كتابة بريد إلكتروني صحيح."
+                    );
+
+                    isValid = false;
+                } else {
+                    setError(fields.email, "");
+                }
+
+                if (!subject) {
+                    setError(
+                        fields.subject,
+                        "يرجى اختيار نوع الاستفسار."
+                    );
+
+                    isValid = false;
+                } else {
+                    setError(fields.subject, "");
+                }
+
+                if (message.length < 10) {
+                    setError(
+                        fields.message,
+                        "يرجى كتابة رسالة لا تقل عن 10 أحرف."
+                    );
+
+                    isValid = false;
+                } else {
+                    setError(fields.message, "");
+                }
+
+                return isValid;
+            }
+
+            /**
+             * عرض نتيجة النموذج.
+             *
+             * @param {"success"|"error"} type
+             * @param {string} message
+             */
+            function showStatus(type, message) {
+                if (!formStatus) {
+                    return;
+                }
+
+                formStatus.className =
+                    `contact-form__status is-${type}`;
+
+                formStatus.textContent = message;
+            }
+
+            Object
+                .values(fields)
+                .forEach((field) => {
+                    field.input?.addEventListener(
+                        "input",
+                        () => {
+                            setError(field, "");
+
+                            if (formStatus) {
+                                formStatus.className =
+                                    "contact-form__status";
+
+                                formStatus.textContent =
+                                    "";
+                            }
+                        }
+                    );
+                });
+
+            form?.addEventListener(
+                "submit",
+                async (event) => {
+                    event.preventDefault();
+
+                    if (!validateForm()) {
+                        showStatus(
+                            "error",
+                            "يرجى مراجعة الحقول الموضحة قبل الإرسال."
+                        );
+
+                        const invalidField =
+                            form.querySelector(
+                                '[aria-invalid="true"]'
+                            );
+
+                        invalidField?.focus();
+
+                        return;
+                    }
+
+                    submitButton.disabled = true;
+
+                    submitButton.textContent =
+                        "جارٍ إرسال الرسالة...";
+
+                    try {
+                        /*
+                         * محاكاة الإرسال فقط.
+                         * عند ربط الموقع بقاعدة بيانات،
+                         * استبدلي هذا الجزء بطلب HTTPS.
+                         */
+
+                        await new Promise((resolve) => {
+                            window.setTimeout(
+                                resolve,
+                                700
+                            );
+                        });
+
+                        showStatus(
+                            "success",
+                            "تم استلام رسالتك بنجاح، وسنتواصل معك قريبًا."
+                        );
+
+                        form.reset();
+
+                        Object
+                            .values(fields)
+                            .forEach((field) => {
+                                setError(field, "");
+                            });
+                    } catch (error) {
+                        console.error(
+                            "تعذر إرسال الرسالة:",
+                            error
+                        );
+
+                        showStatus(
+                            "error",
+                            "حدث خطأ أثناء الإرسال، يرجى المحاولة مرة أخرى."
+                        );
+                    } finally {
+                        submitButton.disabled = false;
+
+                        submitButton.innerHTML = `
+                            <span aria-hidden="true">
+                                ✉️
+                            </span>
+
+                            إرسال الرسالة
+                        `;
+                    }
+                }
+            );
+
+            document
+                .querySelectorAll(
+                    ".contact-faq__question"
+                )
+                .forEach((button) => {
+                    button.addEventListener(
+                        "click",
+                        () => {
+                            const item =
+                                button.closest(
+                                    ".contact-faq__item"
+                                );
+
+                            if (!item) {
+                                return;
+                            }
+
+                            const isOpen =
+                                item.classList.toggle(
+                                    "is-open"
+                                );
+
+                            button.setAttribute(
+                                "aria-expanded",
+                                String(isOpen)
+                            );
+                        }
+                    );
+                });
+        })();
+    </script>
+
+</body>
+</html>
